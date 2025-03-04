@@ -4,6 +4,7 @@ package com.example.Cart.Entity;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.validator.constraints.UniqueElements;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,18 @@ public class Cart {
     @JsonManagedReference
     private List<CartItem> cartItems = new ArrayList<>();
 
+    @Column(unique = true)
     private int userID;
+
+
+    public long getTotalPrice() {
+        long totalPrice = 0;
+        for (CartItem item : cartItems) {
+            totalPrice += item.getPrice() * item.getQuantity();
+        }
+        return totalPrice;
+    }
+
     public int getCartId() {
         return cartId;
     }

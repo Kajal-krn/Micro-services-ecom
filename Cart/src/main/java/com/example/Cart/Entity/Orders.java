@@ -21,6 +21,14 @@ public class Orders {
     @JsonManagedReference
     private List<OrderItem> orderItems = new ArrayList<>();
 
+    public long getTotalPrice() {
+        long totalPrice = 0;
+        for (OrderItem item : orderItems) {
+            totalPrice += item.getPrice();
+        }
+        return totalPrice;
+    }
+
    // @Column(name = "userid", nullable = false)
     private int userId;
 
