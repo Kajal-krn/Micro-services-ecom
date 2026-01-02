@@ -3,15 +3,19 @@ package com.example.Cart.Entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Data
 @Entity
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class Orders {
-
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,40 +25,14 @@ public class Orders {
     @JsonManagedReference
     private List<OrderItem> orderItems = new ArrayList<>();
 
-    public long getTotalPrice() {
-        long totalPrice = 0;
-        for (OrderItem item : orderItems) {
-            totalPrice += item.getPrice();
-        }
-        return totalPrice;
-    }
-
    // @Column(name = "userid", nullable = false)
     private int userId;
 
-    public int getOrderId() {
-        return orderId;
+    public long getTotalPrice() {
+        long totalPrice = 0;
+        for (OrderItem item : orderItems) {
+            totalPrice += item.getTotalPrice();
+        }
+        return totalPrice;
     }
-
-    public void setOrderId(int orderId) {
-        this.orderId = orderId;
-    }
-
-    public List<OrderItem> getOrderItems() {
-        return orderItems;
-    }
-
-    public void setOrderItems(List<OrderItem> orderItems) {
-        this.orderItems = orderItems;
-    }
-
-    public int getUserId() {
-        return userId;
-    }
-
-    public void setUserId(int userId) {
-        this.userId = userId;
-    }
-
-
 }

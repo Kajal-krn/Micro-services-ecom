@@ -34,7 +34,9 @@ Getting Started
 Follow these steps to get the project up and running:
 
 1. Clone the Repository:
+
 git clone https://github.com/Kajal-krn/Micro-services-ecom.git
+
 
 3. Set Up the Database:
 MongoDB: Set up MongoDB to store product-related data for the Product Service.
